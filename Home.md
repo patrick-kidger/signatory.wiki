@@ -2,4 +2,5 @@ If you are a user of Signatory then the documentation for this project can be fo
 
 # [https://signatory.readthedocs.io](https://signatory.readthedocs.io)
 
-This wiki contains notes for developers.
+
+This wiki instead contains notes for developers.

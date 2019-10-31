@@ -6,6 +6,8 @@ Typical code layout is to have the core functionality written in C++. The forwar
 
 This then has the implication that anything that depends upon the autograd framework is written in Python. In principle it should be possible to re-bind the Python back into C++ and then just have a clean C++ interface that is just bound into Python, and that would be nice. Might yet consider this.
 
+* At the moment the axis ordering in the C++ is (stream, batch, channel). This seems to be fastest, but is essentially a compromise. At time of writing we haven't written any custom GPU code (instead relying on PyTorch to do it for us), and as the 'highest level' thing we do is iterate down the stream dimension, then this is fastest on the GPU. (So that each operation then uses tensors of shape (batch, channel), for maximum parallelism.) If we ever write GPU code then we should consider switching this to (batch, stream, channel), and parallelise over the batch dimension at the highest level. We _have_ written custom CPU code, and so this is going to be slightly slower than it really has to be because of this ordering.
+
 ### autograd
 Not everything can/should be handled inside a `autograd.Function`, so typically each such `autograd.Function` will be wrapped with a private function handling  the rest of these details. In particular (non-exhaustive list):
 
